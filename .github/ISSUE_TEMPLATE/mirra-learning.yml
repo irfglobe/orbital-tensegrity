@@ -1,0 +1,25 @@
+name: Mirra Learning
+description: A repeated signal Mirra should learn from
+title: "Mirra learning: "
+labels: ["mirra-learning"]
+body:
+  - type: input
+    id: language
+    attributes: {label: Language, placeholder: "sw / en / guz"}
+    validations: {required: true}
+  - type: input
+    id: topic
+    attributes: {label: Topic, placeholder: "land_steps"}
+    validations: {required: true}
+  - type: input
+    id: stuck
+    attributes: {label: Stuck step, placeholder: "ask"}
+    validations: {required: true}
+  - type: textarea
+    id: task
+    attributes:
+      label: Task for Copilot
+      value: |
+        Add a clear, short answer card for this topic and language.
+        Low-end phone friendly. Do not collect personal data.
+        Human approval required before merge.
