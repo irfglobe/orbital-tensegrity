@@ -5,6 +5,10 @@ const int LED = 5;
 const int BUZZER = 6;
 const int FLOAT_SW = 7; // LOW = water at overflow float
 const float TANK_H_CM = 150.0;
+const unsigned long LEAK_WINDOW_MS = 3600000UL; // 1 hour
+const int LEAK_DROP_PCT = 10;
+int baselinePct = -1;
+unsigned long baselineMs = 0;
 
 void setup() {
   Serial.begin(9600);
@@ -48,6 +52,11 @@ void loop() {
     int pct = round((TANK_H_CM - d) / TANK_H_CM * 100);
     Serial.print("Distance "); Serial.print(d);
     Serial.print("cm Level "); Serial.print(pct); Serial.println("%");
+    if (baselinePct < 0) { baselinePct = pct; baselineMs = millis(); }
+    else if (millis() - baselineMs >= LEAK_WINDOW_MS) {
+      if (baselinePct - pct >= LEAK_DROP_PCT) { Serial.println("POSSIBLE LEAK"); tone(BUZZER, 660, 500); }
+      baselinePct = pct; baselineMs = millis();
+    }
     digitalWrite(LED, pct < 25 || pct > 95 ? HIGH : LOW);
     if (pct < 25) { Serial.println("LOW"); tone(BUZZER, 880, 200); }
     else if (pct > 95) { Serial.println("OVERFLOW RISK"); tone(BUZZER, 440, 200); }
