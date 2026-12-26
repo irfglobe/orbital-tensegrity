@@ -22,8 +22,23 @@ float readDistanceCm() {
   return us * 0.0343 / 2.0; // speed of sound, round trip
 }
 
+
+float readMedianCm() {
+  float v[5]; int n = 0;
+  for (int i = 0; i < 5; i++) {
+    float d = readDistanceCm();
+    if (d > 0) v[n++] = d;
+    delay(60);
+  }
+  if (n == 0) return -1;
+  for (int i = 0; i < n; i++)
+    for (int j = i + 1; j < n; j++)
+      if (v[j] < v[i]) { float t = v[i]; v[i] = v[j]; v[j] = t; }
+  return v[n / 2];
+}
+
 void loop() {
-  float d = readDistanceCm();
+  float d = readMedianCm();
   if (d < 0 || d > TANK_H_CM) {
     Serial.println("Check sensor"); digitalWrite(LED, HIGH);
   } else {
