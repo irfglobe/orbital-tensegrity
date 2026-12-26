@@ -3,7 +3,10 @@ function mirraAsk() {
   const q = document.getElementById("mirra-q").value.toLowerCase();
   const out = document.getElementById("mirra-a");
   let topic = "other", answer = "";
-  if (/arduino|robot|contest|competition/.test(q)) {
+  if (/kisii|water|tank|gutter|rain/.test(q)) {
+    topic = "kisii_water";
+    answer = "<b>Kisii Poly Water Robot</b><br>One tank. Four weeks. Three students.<br>Guards: level, overflow, first-flush, leak.<br>No money at pilot stage.<br><b>One step today:</b> 15-minute meeting.";
+  } else if (/arduino|robot|contest|competition/.test(q)) {
     topic = "arduino_robot";
     answer = "<b>Arduino Robot Contest</b><br>Not broke, not flashy. Dignity first.<br>Target: All Polytechnics and TVET institutions around Africa, with Universities and informal sector. Utility first, starting in Kenya.<br>First pilot: Water Robot, Kenya first.<br>Guards: tank level, first-flush, leak, gutter blockage.<br>Parts: Arduino, ultrasonic sensor, float switch, servo, buzzer, LED.<br>Saved so far: ___<br>Transport: ___<br>Food: ___<br>Respect gift: ___<br>Emergency: ___<br><b>One step today:</b> Choose one institution and one tank to guard. That is done for today.";
   } else if (/family|duty|visit|land|money/.test(q)) {
