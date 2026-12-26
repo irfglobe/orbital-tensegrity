@@ -17,3 +17,14 @@ function ultraCalc() {
   tankUpdate();
   document.getElementById("ultra-out").textContent = "Depth " + (h-d) + "cm = " + pct + "%";
 }
+function leakSim() {
+  const el = document.getElementById("tank-level");
+  const before = Number(el.value);
+  el.value = Math.max(0, before - 15);
+  tankUpdate();
+  document.getElementById("ultra-out").textContent = "POSSIBLE LEAK: " + before + "% to " + el.value + "% in 1 hour";
+}
+function floatSim() {
+  document.getElementById("tank-out").innerHTML = "<b style='color:#FF6B6B'>FLOAT OVERFLOW</b>";
+  document.getElementById("ultra-out").textContent = "Float switch closed: independent of ultrasonic.";
+}
