@@ -7,3 +7,13 @@ function tankUpdate() {
   else if (v > 95) { state = "OVERFLOW RISK - check first-flush"; color = "#FF6B6B"; }
   out.innerHTML = "<b style='color:" + color + "'>" + v + "% " + state + "</b>";
 }
+function ultraCalc() {
+  const h = Number(document.getElementById("tank-h").value);
+  const d = Number(document.getElementById("ultra-d").value);
+  if (!(h>0) || d<0 || d>h) { document.getElementById("ultra-out").textContent="Check numbers: distance must be 0 to tank height."; return; }
+  let pct = Math.round((h - d) / h * 100);
+  pct = Math.max(0, Math.min(100, pct));
+  document.getElementById("tank-level").value = pct;
+  tankUpdate();
+  document.getElementById("ultra-out").textContent = "Depth " + (h-d) + "cm = " + pct + "%";
+}
