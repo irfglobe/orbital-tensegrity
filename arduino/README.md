@@ -32,3 +32,11 @@
 | Buzzer + | D6 |
 | Buzzer - | GND |
 LED on: LOW or OVERFLOW. Buzzer: 880Hz low, 440Hz overflow.
+
+## Float switch (overflow guard)
+| Part | Arduino |
+| --- | --- |
+| Float wire 1 | D7 |
+| Float wire 2 | GND |
+No resistor: INPUT_PULLUP. Test by shorting D7 to GND: FLOAT OVERFLOW.
+If your float is opposite (NC), flip LOW to HIGH in code.

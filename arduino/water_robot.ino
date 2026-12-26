@@ -3,6 +3,7 @@ const int TRIG = 9;
 const int ECHO = 10;
 const int LED = 5;
 const int BUZZER = 6;
+const int FLOAT_SW = 7; // LOW = water at overflow float
 const float TANK_H_CM = 150.0;
 
 void setup() {
@@ -11,6 +12,7 @@ void setup() {
   pinMode(ECHO, INPUT);
   pinMode(LED, OUTPUT);
   pinMode(BUZZER, OUTPUT);
+  pinMode(FLOAT_SW, INPUT_PULLUP);
 }
 
 float readDistanceCm() {
@@ -38,6 +40,7 @@ float readMedianCm() {
 }
 
 void loop() {
+  if (digitalRead(FLOAT_SW) == LOW) { Serial.println("FLOAT OVERFLOW"); digitalWrite(LED, HIGH); tone(BUZZER, 440, 500); delay(2000); return; }
   float d = readMedianCm();
   if (d < 0 || d > TANK_H_CM) {
     Serial.println("Check sensor"); digitalWrite(LED, HIGH);
