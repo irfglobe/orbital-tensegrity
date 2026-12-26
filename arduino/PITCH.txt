@@ -1,0 +1,10 @@
+WHATSAPP (Principal / HOD):
+Good day. I have built a working water tank monitor: level, overflow float, leak alert, and first-flush rain diverter, with simulator and Arduino code ready. Requesting 15 minutes to show it and propose a free 4-week pilot on one tank with 3 students. Demo: https://irfglobe.github.io/orbital-tensegrity/
+
+EMAIL SUBJECT: 15-min demo: student-built tank monitor pilot, no cost
+Body: as WhatsApp, plus proposal link:
+https://github.com/irfglobe/orbital-tensegrity/blob/my-main/arduino/PROPOSAL.md
+
+WALK-IN (30 seconds):
+"I am not selling. I built this, students can build it here. One tank, four weeks, you decide after data. May I show you 2 minutes on my phone?"
+Then: simulator slider low, float overflow, leak button. Stop talking. Ask meeting time.
