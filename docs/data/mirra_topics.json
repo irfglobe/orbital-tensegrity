@@ -1,7 +1,28 @@
 {
   "version": "mirra-v1",
-  "languages": ["en", "sw", "guz", "other"],
-  "topics": ["land_steps", "trees", "mirra_who", "minto_run", "family_duty", "praise", "other"],
-  "stuck_steps": ["home", "ask", "trees", "login", "push", "other"],
+  "languages": [
+    "en",
+    "sw",
+    "guz",
+    "other"
+  ],
+  "topics": [
+    "land_steps",
+    "trees",
+    "mirra_who",
+    "minto_run",
+    "family_duty",
+    "praise",
+    "other",
+    "arduino_robot"
+  ],
+  "stuck_steps": [
+    "home",
+    "ask",
+    "trees",
+    "login",
+    "push",
+    "other"
+  ],
   "rule": "Count language, topic, stuck step only. No names, no phone, no exact location."
 }
