@@ -48,3 +48,18 @@ If your float is opposite (NC), flip LOW to HIGH in code.
 | Servo signal | D3 |
 | Servo power | External 5V, common GND, not Arduino pin |
 Rain starts: servo 0 deg divert 10 min, then 90 deg to tank.
+
+## Bill of materials (fill actual price)
+| Item | Qty | Shop | Price KES |
+| --- | --- | --- | --- |
+| Arduino Uno/Nano + USB cable | 1 |  |  |
+| HC-SR04 (bench) | 1 |  |  |
+| JSN-SR04T waterproof (tank) | 1 |  |  |
+| Float switch | 1 |  |  |
+| Rain sensor module | 1 |  |  |
+| SG90 servo | 1 |  |  |
+| Buzzer, LED, 220 ohm resistor | 1 each |  |  |
+| Jumper wires, breadboard | 1 set |  |  |
+| Waterproof box, cable glands | 1 |  |  |
+| Power bank / 5V supply | 1 |  |  |
+Total: ____ KES. Date: ____
