@@ -24,3 +24,11 @@
 - Sensor above water, never submerged (HC-SR04)
 - Keep Arduino dry, outside tank
 - Low voltage only, no mains near water
+
+## Outputs
+| Part | Arduino |
+| --- | --- |
+| LED + 220 ohm resistor | D5 |
+| Buzzer + | D6 |
+| Buzzer - | GND |
+LED on: LOW or OVERFLOW. Buzzer: 880Hz low, 440Hz overflow.
