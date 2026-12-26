@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mirra Arrival Guard | IRF Globe</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b1020;color:#eef2ff;margin:0;padding:18px;line-height:1.6}
+main{max-width:760px;margin:auto}
+h1{color:#ffd166} h2{color:#8ecae6}
+.card{background:#151c33;border:1px solid #2a355c;border-radius:16px;padding:16px;margin:14px 0}
+label{display:block;margin:10px 0 4px;font-weight:700}
+input,select,textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #2a355c;background:#0b1020;color:#fff}
+button{background:#ffd166;border:0;border-radius:12px;padding:12px 16px;font-weight:800;margin:6px 4px 0 0}
+.danger{background:#ff6b6b;color:#fff}.ok{background:#7bf1a8}
+a{color:#8ecae6}.small{opacity:.85;font-size:.95em}
+li{margin:6px 0}
+</style></head><body><main>
+<p class="small">IRF Globe - Chimbago Living Lab<br>Made in Africa With Love. Ubuntu. No Money Asked. No Scam.</p>
+<h1>Mirra Arrival Guard</h1>
+<p><b>Every daughter, son, mother coming home must reach home.</b></p>
+<p>In memory of Advocate Beverley Tracy Awuor, Ringa. Justice through evidence and court. No mob justice. No tribal blame. No naming minors.</p>
+
+<div class="card"><h2>1. Private Arrival Plan</h2>
+<p class="small">Fill on traveller or Keeper phone only. Do NOT post publicly. Saved only in this browser.</p>
+<label>Traveller name / code name</label><input id="name" placeholder="Code name is safer">
+<label>Arrival stage / town</label><input id="stage" placeholder="e.g. Ringa stage">
+<label>Date and time</label><input id="time" type="datetime-local">
+<label>Keeper meeting you</label><input id="keeper" placeholder="One trusted Keeper">
+<label>Escort plan</label>
+<select id="escort">
+<option>2+ adults + torch + known boda/tuktuk</option>
+<option>Family car at stage</option>
+<option>Wait at lit stage until escort arrives</option>
+<option>HOLD - not safe, change plan</option>
+</select>
+<label>Private note</label><textarea id="note" rows="3" placeholder="Bus company, seat, clothing code. No land, money, PIN."></textarea>
+<button onclick="savePlan()">Save on This Phone</button>
+<button class="ok" onclick="sharePlan()">Share to Keeper Only</button>
+<button class="danger" onclick="clearPlan()">Clear Plan</button>
+<p id="msg"></p>
+</div>
+
+<div class="card"><h2>2. Keeper Checklist</h2>
+<ul>
+<li>Arrival time shared privately to ONE Keeper, not Facebook / status</li>
+<li>Keeper + at least 1 other adult at lit stage before bus arrives</li>
+<li>Torch, charged phone, airtime, known rider only</li>
+<li>No dark shortcut. Main lit path, even if longer</li>
+<li>Laptop, phones, handbag not displayed</li>
+<li>Live location to family only, stop sharing at gate</li>
+<li>Check-in words: <b>At stage / Moving / At gate / Inside safe</b></li>
+</ul></div>
+
+<div class="card"><h2>3. If Danger</h2>
+<ul>
+<li><b>HOLD</b> at lit stage, shop, church, police post. Do not walk.</li>
+<li>Do not resist weapons for property. Life first.</li>
+<li>Call Keeper, chief, Nyumba Kumi, police. Shout for help if safe.</li>
+<li>Remember clothing, direction, vehicle, only if safe. Tell DCI, not mob.</li>
+<li>Below 35% safety: <b>HOLD, LET GO, RETURN, TEACH</b></li>
+</ul>
+<p><a href="tel:999">Call 999</a> | <a href="tel:112">Call 112</a></p>
+</div>
+
+<div class="card"><h2>4. Community Balance</h2>
+<ul>
+<li>Light bus stage to village paths</li>
+<li>Youth mentorship, work, sport, before gangs recruit</li>
+<li>Report tips to police, protect witnesses</li>
+<li>Protect survivors privacy. No graphic sharing.</li>
+</ul>
+<p><b>Mind. Family. Land. Tongue.</b><br>Mirra guards. Minto calculates. Nuru decides.</p>
+<p><a href="mirra.html">Mirra Live</a> | <a href="jesus-asymptote.html">Coming Close to Jesus</a> | <a href="index.html">IRF Globe Home</a></p>
+</div>
+<p class="small">Open source AGPL. Phone-first, low data. This page does not send your plan to IRF Globe.</p>
+</main>
+<script>
+const ids=['name','stage','time','keeper','escort','note'];
+function savePlan(){ids.forEach(id=>localStorage.setItem('arrival_'+id,document.getElementById(id).value));msg.textContent='Saved on this phone only.'}
+function loadPlan(){ids.forEach(id=>{let v=localStorage.getItem('arrival_'+id);if(v)document.getElementById(id).value=v})}
+function clearPlan(){ids.forEach(id=>{localStorage.removeItem('arrival_'+id);document.getElementById(id).value=''});msg.textContent='Cleared.'}
+function sharePlan(){savePlan();let t='Mirra Arrival Guard - PRIVATE\nTraveller: '+name.value+'\nStage: '+stage.value+'\nTime: '+time.value+'\nKeeper: '+keeper.value+'\nEscort: '+escort.value+'\nNote: '+note.value+'\nCheck-in: At stage / Moving / At gate / Inside safe';
+if(navigator.share)navigator.share({title:'Arrival Guard',text:t});else location.href='https://wa.me/?text='+encodeURIComponent(t)}
+loadPlan();
+</script></body></html>
