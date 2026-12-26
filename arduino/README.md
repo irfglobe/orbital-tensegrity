@@ -40,3 +40,11 @@ LED on: LOW or OVERFLOW. Buzzer: 880Hz low, 440Hz overflow.
 | Float wire 2 | GND |
 No resistor: INPUT_PULLUP. Test by shorting D7 to GND: FLOAT OVERFLOW.
 If your float is opposite (NC), flip LOW to HIGH in code.
+
+## First-flush diverter
+| Part | Arduino |
+| --- | --- |
+| Rain sensor DO | D8 |
+| Servo signal | D3 |
+| Servo power | External 5V, common GND, not Arduino pin |
+Rain starts: servo 0 deg divert 10 min, then 90 deg to tank.

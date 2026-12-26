@@ -1,9 +1,17 @@
 // Water Robot v1: HC-SR04 tank level
+#include <Servo.h>
 const int TRIG = 9;
 const int ECHO = 10;
 const int LED = 5;
 const int BUZZER = 6;
-const int FLOAT_SW = 7; // LOW = water at overflow float
+const int FLOAT_SW = 7;
+const int RAIN = 8; // LOW = rain detected
+const int SERVO_PIN = 3;
+const unsigned long FIRST_FLUSH_MS = 600000UL; // 10 min
+Servo diverter;
+bool raining = false;
+unsigned long rainStartMs = 0;
+bool flushing = false;
 const float TANK_H_CM = 150.0;
 const unsigned long LEAK_WINDOW_MS = 3600000UL; // 1 hour
 const int LEAK_DROP_PCT = 10;
@@ -17,6 +25,9 @@ void setup() {
   pinMode(LED, OUTPUT);
   pinMode(BUZZER, OUTPUT);
   pinMode(FLOAT_SW, INPUT_PULLUP);
+  pinMode(RAIN, INPUT_PULLUP);
+  diverter.attach(SERVO_PIN);
+  diverter.write(90); // to tank
 }
 
 float readDistanceCm() {
@@ -44,6 +55,10 @@ float readMedianCm() {
 }
 
 void loop() {
+  bool rainNow = digitalRead(RAIN) == LOW;
+  if (rainNow && raining == false) { raining = true; flushing = true; rainStartMs = millis(); diverter.write(0); Serial.println("RAIN: first-flush diverting"); }
+  if (rainNow == false && raining) { raining = false; flushing = false; diverter.write(90); }
+  if (flushing && millis() - rainStartMs >= FIRST_FLUSH_MS) { flushing = false; diverter.write(90); Serial.println("First-flush done: to tank"); }
   if (digitalRead(FLOAT_SW) == LOW) { Serial.println("FLOAT OVERFLOW"); digitalWrite(LED, HIGH); tone(BUZZER, 440, 500); delay(2000); return; }
   float d = readMedianCm();
   if (d < 0 || d > TANK_H_CM) {
