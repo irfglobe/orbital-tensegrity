@@ -25,3 +25,10 @@ Tanks overflow unseen, run dry unseen, leak unseen, first rain carries roof dirt
 
 ## Ownership
 Students build and keep knowledge. Institution keeps device if pilot succeeds.
+
+## Architecture: companion MCU pattern
+Like automotive central compute: a small MCU guards safety while
+the main system handles display and data.
+- Safety layer (Arduino): level, float overflow, leak, servo. Works offline.
+- Display layer (phone/web): simulator, history, alerts. Can fail safely.
+Rule: no safety function depends on WiFi, phone, or cloud.
