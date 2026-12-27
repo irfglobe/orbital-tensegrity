@@ -18,6 +18,7 @@ const unsigned long LEAK_WINDOW_MS = 3600000UL; // 1 hour
 const int LEAK_DROP_PCT = 10;
 int baselinePct = -1;
 unsigned long baselineMs = 0;
+int faultCount = 0;
 
 void setup() {
   wdt_enable(WDTO_8S); // companion MCU: recover if hung
@@ -65,8 +66,12 @@ void loop() {
   if (digitalRead(FLOAT_SW) == LOW) { Serial.println("FLOAT OVERFLOW"); digitalWrite(LED, HIGH); tone(BUZZER, 440, 500); delay(2000); return; }
   float d = readMedianCm();
   if (d < 0 || d > TANK_H_CM) {
-    Serial.println("Check sensor"); digitalWrite(LED, HIGH);
+    faultCount++;
+    Serial.println("Check sensor"); digitalWrite(LED, HIGH); tone(BUZZER, 220, 300);
+    if (faultCount >= 3) { Serial.println("SENSOR FAULT: diverting to drain"); diverter.write(0); }
   } else {
+    if (faultCount >= 3 && flushing == false) diverter.write(90);
+    faultCount = 0;
     int pct = round((TANK_H_CM - d) / TANK_H_CM * 100);
     Serial.print("Distance "); Serial.print(d);
     Serial.print("cm Level "); Serial.print(pct); Serial.println("%");
