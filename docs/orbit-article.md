@@ -25,6 +25,8 @@ independent of the ultrasonic. A watchdog restarts hung code.
 Three bad sensor reads and the system admits ignorance, diverts
 rain to drain, and refuses to fill a tank it cannot see.
 
+Pride is overridden by the greater orbit of safety and reality.
+
 That is humility engineered: no single layer pretends to be
 the center. Each orbits something greater that can correct it.
 
