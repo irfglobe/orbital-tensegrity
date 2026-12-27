@@ -28,3 +28,16 @@ function floatSim() {
   document.getElementById("tank-out").innerHTML = "<b style='color:#FF6B6B'>FLOAT OVERFLOW</b>";
   document.getElementById("ultra-out").textContent = "Float switch closed: independent of ultrasonic.";
 }
+let faultCount = 0;
+function faultSim() {
+  faultCount++;
+  const out = document.getElementById("tank-out");
+  if (faultCount >= 3) {
+    out.innerHTML = "<b style='color:#FF6B6B'>SENSOR FAULT: diverting to drain</b>";
+    document.getElementById("ultra-out").textContent = "3 bad reads. Unknown tank must not fill. Float still guards.";
+    faultCount = 0;
+  } else {
+    out.innerHTML = "<b style='color:#FFD166'>Check sensor (" + faultCount + "/3)</b>";
+    document.getElementById("ultra-out").textContent = "No echo. Press again to simulate repeated failure.";
+  }
+}
