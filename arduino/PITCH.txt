@@ -7,4 +7,4 @@ https://github.com/irfglobe/orbital-tensegrity/blob/my-main/arduino/PROPOSAL.md
 
 WALK-IN (30 seconds):
 "I am not selling. I built this, students can build it here. One tank, four weeks, you decide after data. May I show you 2 minutes on my phone?"
-Then: simulator slider low, float overflow, leak button. Stop talking. Ask meeting time.
+Then: slider low, leak, float overflow, sensor fault x3 (diverts to drain). Stop talking. Ask meeting time.
