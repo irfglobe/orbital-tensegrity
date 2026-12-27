@@ -1,5 +1,6 @@
 // Water Robot v1: HC-SR04 tank level
 #include <Servo.h>
+#include <avr/wdt.h>
 const int TRIG = 9;
 const int ECHO = 10;
 const int LED = 5;
@@ -19,6 +20,7 @@ int baselinePct = -1;
 unsigned long baselineMs = 0;
 
 void setup() {
+  wdt_enable(WDTO_8S); // companion MCU: recover if hung
   Serial.begin(9600);
   pinMode(TRIG, OUTPUT);
   pinMode(ECHO, INPUT);
@@ -55,6 +57,7 @@ float readMedianCm() {
 }
 
 void loop() {
+  wdt_reset();
   bool rainNow = digitalRead(RAIN) == LOW;
   if (rainNow && raining == false) { raining = true; flushing = true; rainStartMs = millis(); diverter.write(0); Serial.println("RAIN: first-flush diverting"); }
   if (rainNow == false && raining) { raining = false; flushing = false; diverter.write(90); }

@@ -2,6 +2,11 @@
 set -e
 D=$(mktemp -d)
 echo 'struct Servo{void attach(int){} void write(int){}};' > $D/Servo.h
+mkdir -p $D/avr
+echo '#pragma once
+#define WDTO_8S 9
+inline void wdt_enable(int){}
+inline void wdt_reset(){}' > $D/avr/wdt.h
 cat > $D/mock.cpp << 'MOCK'
 #include <cstdio>
 #include <cmath>
